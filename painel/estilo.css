@@ -68,7 +68,7 @@ nav a{height:44px;padding:0 clamp(10px,2.4vw,22px);display:flex;align-items:cent
 #processo .st::before,#processo .st::after{content:"";position:absolute;z-index:1;left:0;right:0;height:16vh;pointer-events:none}
 #processo .st::before{top:0;background:linear-gradient(var(--sand),rgb(240 233 223/0))}#processo .st::after{bottom:0;background:linear-gradient(rgb(240 233 223/0),var(--sand))}
 .st>#pt{z-index:2;top:22vh;right:auto;width:min(36vw,520px)}#pt h2{font-size:clamp(40px,4.6vw,72px)}
-#ps{display:grid;margin-top:9vh}#ps li{grid-area:1/1;opacity:0}#ps p{margin-top:12px;font-size:clamp(19px,1.5vw,22px);line-height:1.5;max-width:19em}
+#ps{display:grid;margin-top:9vh}#ps li{grid-area:1/1;opacity:0}#ps p{margin-top:12px;font-size:clamp(19px,1.5vw,22px);line-height:1.5;max-width:min(17em,20vw)}
 
 /* Juliana */
 .ju{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,110px);align-items:start}
@@ -102,5 +102,5 @@ section[id]{scroll-margin-top:0}nav a{font-size:14px}
 .ju #retrato{width:86%;margin-left:calc(var(--g)*-1)}
 #contato{padding-bottom:78vw}#contato>picture{top:auto;height:100vw}#contato>picture img{object-position:58% 100%}#contato>picture::after{background:linear-gradient(var(--blue),rgb(34 56 74/0) 46%)}
 .ch{gap:7px}.ch button{padding:0 14px}footer .nota{margin:0}}
-@media(max-width:760px),(max-aspect-ratio:1/1){.st>#pt{top:auto;width:auto;right:var(--g);bottom:calc(100lvh - 100svh + 6vh)}#ps{margin-top:22px}#joia{top:auto;translate:none;width:auto;right:var(--g);bottom:calc(100lvh - 100svh + 5vh)}.st>#jc{left:50%;height:55%}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.st>#pt{top:auto;width:auto;right:var(--g);bottom:calc(100lvh - 100svh + 6vh)}#ps{margin-top:22px}#ps p{max-width:21em}#joia{top:auto;translate:none;width:auto;right:var(--g);bottom:calc(100lvh - 100svh + 5vh)}.st>#jc{left:50%;height:55%}}
 .calm #casa,.calm #morar,.calm #escala,.calm #processo{height:auto}.calm .folha{margin-top:0}.calm #azul{clip-path:none}.calm #processo .st{height:auto}.calm #maq{position:relative;left:0;height:90vh}.calm #pt{position:relative;bottom:auto;top:auto;width:auto;padding:20px 0 60px;left:var(--g)}.calm #ps{gap:28px}.calm #ps li{grid-area:auto;opacity:1}.calm .st{position:relative}.calm #marca,.calm #dia,.calm #joia{opacity:1!important;visibility:visible!important}.calm .sv *,.calm .cta{transition:none}

@@ -9,7 +9,7 @@ O que estiver vazio não aparece no site.
 
 - **WhatsApp:** com o número preenchido, o botão de contato passa a abrir o WhatsApp com a mensagem pronta. Sem ele, abre o Instagram e copia a mensagem.
 - **Retrato:** coloque a foto em `img/` e escreva o caminho em `retrato`.
-- **Trocar uma imagem:** salve a nova com o mesmo nome em `img/` (WebP, até 300 KB). A sala tem três versões (`sala`, `sala-m`, `sala-v` para celular em pé) e a casa, duas (`casa`, `casa-m`).
+- **Trocar uma imagem:** salve a nova com o mesmo nome em `img/` (WebP, até 300 KB). A sala tem três versões (`sala`, `sala-m`, `sala-v` para celular em pé) a casa e a noite, duas (`casa`, `casa-m`, `noite`, `noite-m`).
 - **Frases:** estão em `index.html`.
 
 ## Antes de colocar no ar
@@ -18,5 +18,5 @@ O que estiver vazio não aparece no site.
 3. Os ambientes são conceituais, criados em computador, e o site diz isso. Ao trocar por fotos de obras reais, retire as duas notas "Imagens conceituais".
 
 ## Arquivos
-`logo.js` cuida da abertura e da joia, `pagina.js` do restante, `estilo.css` da aparência.
-`img/logo/` guarda os quadros da animação: não renomeie.
+`logo.js` cuida da abertura e da joia, `maquete.js` da planta que vira casa, `pagina.js` do restante, `estilo.css` da aparência.
+`img/logo/`, `img/maq/` e `img/joia/` guardam os quadros das animações: não renomeie.
