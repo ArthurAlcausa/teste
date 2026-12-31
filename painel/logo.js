@@ -7,7 +7,7 @@ const casa=$('casa'),esc=$('escala'),cv=$('fita'),cx=cv.getContext('2d',{alpha:f
 const N=72,R0=10,M=28,joia=[];let set={},w,h,tipo,p=-1,q=-1,run=false,calmo=false,ini=-1,uj=-1,ud='';
 // set[i]={b:arquivo, m:imagem decodificada}. Só ficam decodificados os vizinhos do quadro atual e um a cada oito.
 const fixo=i=>i<1||i==R0||i%8==0;let foco=0;
-const abre=i=>{const S=set,e=S[i];if(!e?.b||e.m||e.vai)return e?.vai;return e.vai=createImageBitmap(e.b).then(m=>{e.vai=null;if(S!=set||!fixo(i)&&Math.abs(i-foco)>9)return m.close();e.m=m;ud='';if(calm||Math.abs(i-foco)<2)go()}).catch(()=>{e.vai=null})};
+const abre=i=>{const S=set,e=S[i];if(!e?.b||e.m||e.vai)return e?.vai;return e.vai=createImageBitmap(e.b).then(m=>{e.vai=null;if(S!=set||!fixo(i)&&Math.abs(i-foco)>9)return m.close();if(longe&&i)return m.close();e.m=m;ud='';if(calm||Math.abs(i-foco)<2)go()}).catch(()=>{e.vai=null})};
 const pega=i=>{const S=set;if(S[i])return S[i].pr;const e=S[i]={};return e.pr=fetch(`img/logo/${tipo}${i<0?'x':String(i).padStart(2,0)}.webp`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{e.b=b;if(S==set&&(fixo(i)||Math.abs(i-foco)<=6))return abre(i)}).catch(()=>{})};
 const janela=(i,d)=>{foco=i;for(const k in set)if(!fixo(+k)&&set[k].m&&Math.abs(k-i)>9){set[k].m.close();set[k].m=null}for(let k=0;k<=7;k++)for(const n of k?[i+k*d,i-k*d]:[i])if(n>=0&&n<N&&(k<4||n==i+k*d))abre(n)};
 const ordem=()=>{const o=[];for(const s of[8,4,2,1])for(let i=0;i<N;i+=s)if(!o.includes(i))o.push(i);return o};
@@ -26,17 +26,18 @@ lin(k=>[0,2.075-1.14*k],0,cl(A/L1));lin(k=>[-1+Math.cos(-Q*k),.935+Math.sin(-Q*k
 ox.globalCompositeOperation='source-in';quad(e,1,ox);ox.globalCompositeOperation='source-over';cx.drawImage(off,0,0);
 cx.globalCompositeOperation='lighter';for(const[x,y]of pt){const r=u*.75,z=cx.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,'rgba(255,226,180,.95)');z.addColorStop(.12,'rgba(255,170,90,.55)');z.addColorStop(1,'rgba(255,110,30,0)');cx.fillStyle=z;cx.fillRect(x-r,y-r,2*r,2*r)}cx.globalCompositeOperation='source-over';ud=''};
 const show=(e,o,y=0)=>{e.style.opacity=o;e.style.visibility=o>.002?'visible':'hidden';e.style.transform=`translateY(${y}px)`};
-const D=2100,S=1500;
+const D=2100,S=1500;let t0=0,longe=false;const tam=()=>casa.offsetHeight-h*(calm?1:2);
 const pinta=()=>{const t=ini<0?0:performance.now()-ini,sobe=st(D-150,D+S,t);
 if(p<.004&&t<D){if(ini>=0){const k=t/D;traco(k*k*(3-2*k))}}else{const f=Math.max(R0*Math.max(sobe,st(0,.02,p)),R0+(N-1-R0)*cl((p-.05)/.83));mostra(f)}
 const a=(p>.02?1:st(D+100,D+1100,t))*(1-st(.05,.12,p));show($('marca'),a,(1-a)*18*(p>.02?-1:1));
 const b=st(.36,.43,p)*(1-st(.58,.65,p));show($('f1'),b,p<.5?(1-b)*34:-(1-b)*34);const c=st(.88,.95,p);show($('f2'),c,(1-c)*30);return t<D+S+200};
-const jo=i=>{for(let d=0;d<M;d++)for(const k of[i-d,i+d])if(joia[k]?.ok){if(k!=uj){uj=k;jx.clearRect(0,0,840,1200);jx.drawImage(joia[k],0,0)}return}};
+const jo=i=>{for(let d=0;d<M;d++)for(const k of[i-d,i+d])if(joia[k]?.ok){if(k!=uj){uj=k;jx.clearRect(0,0,672,960);jx.drawImage(joia[k],0,0)}return}};
 const cj=()=>{for(const i of calm?[12]:[...Array(M).keys()].sort((a,b)=>(a%4>0)-(b%4>0))){const e=joia[i]=new Image();e.src=`img/joia/${String(i).padStart(2,0)}.webp`;e.decode().then(()=>{e.ok=true;jo(calm?12:Math.round(cl(q)*(M-1)))}).catch(()=>{})}};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){cj();o.disconnect()}},{rootMargin:'200% 0px'}).observe(esc);
-const tick=()=>{if(calm){run=false;if(set[R0]?.m)mostra(R0);return}
-const a=cl(scrollY/(casa.offsetHeight-h)),b=cl((scrollY-esc.offsetTop+h*.5)/(esc.offsetHeight-h*.5));const A=p<0?a:p+(a-p)*.14,B=q<0?b:q+(b-q)*.14,fim=Math.abs(a-A)<.0003&&Math.abs(b-B)<.0005;
-p=fim?a:A;calmo=Math.abs(a-p)<.0012&&performance.now()-ini>3700;const viva=scrollY<casa.offsetHeight?pinta():false;if(B!=q||fim){q=fim?b:B;jo(Math.round(q*(M-1)));const j=st(.38,.55,q);show($('joia'),j,(1-j)*36)}
+const tick=t=>{const pp=1-Math.exp(-Math.min(60,t-t0||16)/85);t0=t;if(calm){run=false;if(set[R0]?.m)mostra(R0);return}
+const a=cl(scrollY/tam()),b=cl((scrollY-esc.offsetTop+h*.5)/(esc.offsetHeight-h*.5));const A=p<0?a:p+(a-p)*pp,B=q<0?b:q+(b-q)*pp,fim=Math.abs(a-A)<.0003&&Math.abs(b-B)<.0005;
+p=fim?a:A;calmo=Math.abs(a-p)<.0012&&performance.now()-ini>3700;const fora=scrollY>casa.offsetHeight+h*.5;if(fora!=longe){longe=fora;if(fora)for(const k in set)if(+k&&set[k].m){set[k].m.close();set[k].m=null}if(!fora){for(const k in set)if(fixo(+k))abre(+k);janela(foco,-1);ud=''}}
+const c=cl((scrollY-tam())/h);cv.style.transform=c?`scale(${1+c*.07})`:'';const viva=!fora?pinta():false;if(B!=q||fim){q=fim?b:B;jo(Math.round(q*(M-1)));$('azul').style.clipPath=`circle(${st(.12,.46,q)*135}% at ${w<=760||w<=h?50:66}% 42%)`;const j=st(.46,.6,q);show($('joia'),j,(1-j)*36)}
 if(fim&&!viva)run=false;else requestAnimationFrame(tick)};
 function go(){if(!run){run=true;requestAnimationFrame(tick)}}
 med();Promise.all([pega(-1),pega(0),document.fonts?.ready]).then(()=>{ini=performance.now()-(scrollY>40?1e5:0);go()});

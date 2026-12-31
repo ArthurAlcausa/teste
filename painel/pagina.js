@@ -11,9 +11,7 @@ $('org').replaceChildren(...$('org').textContent.split(' ').flatMap(w=>[el('span
 const ps=i=>[...$('sv').children].forEach((b,j)=>{b.setAttribute('aria-pressed',i==j);$('fr').children[j].classList.toggle('on',i==j)});
 
 // etapas
-const D='M50 0V50A50 50 0 0 1 0 100A50 50 0 0 1 50 150A50 50 0 0 0 100 200A50 50 0 0 0 50 250A50 50 0 0 1 0 300A50 50 0 0 1 50 350V400';
-$('ps').innerHTML=`<svg viewBox="-6 0 112 400" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="${D}" stroke="#2a1d1633" stroke-width="1.5" vector-effect="non-scaling-stroke"/><clipPath id="cp"><rect id="ln" x="-20" y="-5" width="140" height="${calm?410:0}"/></clipPath><path clip-path="url(#cp)" d="${D}" stroke="#a4512f" stroke-width="7" vector-effect="non-scaling-stroke"/></svg>`;
-(T.etapas||[]).forEach(([n,t],i)=>{const d=el('div',{},el('h3',{textContent:n}),el('p',{textContent:t}));d.style.gridRow=i+1;$('ps').append(el('li',{},d))});
+(T.etapas||[]).forEach(([n,t])=>$('ps').append(el('li',{},el('h3',{textContent:n}),el('p',{textContent:t}))));
 
 // Juliana e rodapé
 if(T.formacao)$('jt').append(el('p',{textContent:T.formacao}));
@@ -31,13 +29,18 @@ const liga=()=>cta.href=num?`https://wa.me/${num}${q.every(([k])=>an[k])?'?text=
 cta.onclick=e=>{const f=q.find(([k])=>!an[k]);if(f){e.preventDefault();msg.textContent=`Falta responder: ${f[1]}`;return}
 if(num)return;const ok=()=>msg.textContent='Sua mensagem foi copiada. É só colar na conversa.',no=()=>msg.textContent=`Envie esta mensagem na conversa: “${txt()}”`;try{navigator.clipboard.writeText(txt()).then(ok,no)}catch{no()}};
 
-// movimento
-const ws=[...$('org').children],porta=$('porta'),dia=$('dia'),fig=[...document.querySelectorAll('.id figure')];let on=false;
-const run=()=>{on=false;const h=innerHeight,r=$('org').getBoundingClientRect(),k=(h*.82-r.top)/(r.height+h*.3);
-if(r.bottom>-h&&r.top<h*1.5)ws.forEach((w,i)=>w.style.opacity=.16+.84*cl(k*(ws.length+4)-i,0,4)/4);
-const m=$('morar').getBoundingClientRect();if(m.top<h&&m.bottom>0){const a=su(-.55,.62,-m.top/(m.height-h)),w=innerWidth,p=porta.style;
-p.setProperty('--t',16*(1-a)+'%');p.setProperty('--l',(w<760?12:30)*(1-a)+'%');p.setProperty('--r',(w<760?.38:.2)*w*(1-a)+'px');p.setProperty('--z',1.16-.16*a);const o=su(.55,.8,-m.top/(m.height-h));p.setProperty('--o',o);dia.style.opacity=o;dia.style.transform=`translateY(${(1-o)*34}px)`}
-for(const f of fig){const b=f.getBoundingClientRect();if(b.top>h*1.1||b.bottom<-h*.1)continue;const x=(h-b.top)/(h+b.height);f.style.setProperty('--c',18+132*su(.02,.46,x)+'%');f.style.setProperty('--y',(x-.5)*-10+'%')}
-const s=$('ps').getBoundingClientRect();$('ln').setAttribute('height',5+400*cl((h*.66-s.top)/s.height))};
-if(calm){porta.style.cssText='--t:0%;--l:0%;--r:0px;--z:1;--o:1'}else{const ask=()=>{if(!on){on=true;requestAnimationFrame(run)}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run()}
+// movimento: cada valor persegue a rolagem com a mesma suavidade, em qualquer taxa de atualização da tela
+const ws=[...$('org').children],porta=$('porta'),dia=$('dia'),fig=[...document.querySelectorAll('.id figure')],folhas=[...document.querySelectorAll('.folha')],V={};let on=false,t0=0,vivo=false,pp=1;
+const vai=(k,x)=>{const a=V[k];if(a===undefined||Math.abs(x-a)<.0006)return V[k]=x;vivo=true;return V[k]=a+(x-a)*pp};
+const run=t=>{on=false;vivo=false;pp=1-Math.exp(-Math.min(60,t-t0||16)/80);t0=t;const h=innerHeight,w=innerWidth;
+// leitura primeiro, escrita depois, para não forçar o navegador a recalcular a página
+const O=$('org').getBoundingClientRect(),m=$('morar').getBoundingClientRect(),F=fig.map(f=>f.getBoundingClientRect()),L=folhas.map(f=>f.getBoundingClientRect().top);
+L.forEach((y,i)=>{if(y>-h&&y<h*1.2){const a=vai('l'+i,cl(1-y/(h*.9)));folhas[i].style.setProperty('--c',(1-a)*(w<760?50:26)+'vw')}});
+if(O.bottom>-h&&O.top<h*1.5){const k=vai('o',(h*.82-O.top)/(O.height+h*.3));ws.forEach((e,i)=>e.style.opacity=.16+.84*cl(k*(ws.length+4)-i,0,4)/4)}
+if(m.top<h&&m.bottom>0){const x=vai('m',-m.top/(m.height-2*h)),a=su(-.55,.62,x),o=su(.55,.8,x),p=porta.style;
+p.clipPath=a>.999?'none':`inset(${16*(1-a)}% ${(w<760?12:30)*(1-a)}% 0 round ${(w<760?.38:.2)*w*(1-a)}px ${(w<760?.38:.2)*w*(1-a)}px 0 0)`;p.setProperty('--z',1.16-.16*a+.05*cl(x-1));p.setProperty('--o',o);dia.style.opacity=o;dia.style.transform=`translate3d(0,${(1-o)*34}px,0)`}
+F.forEach((b,i)=>{if(b.top>h*1.1||b.bottom<-h*.1)return;const x=vai('f'+i,(h-b.top)/(h+b.height)),c=su(.02,.44,x);fig[i].style.clipPath=c>.999?'none':`circle(${18+132*c}% at ${['0% 100%','100% 100%','0% 0%'][i]})`;fig[i].firstChild.style.transform=`translate3d(0,${(x-.5)*-10}%,0) scale(1.14)`});
+if(vivo)ask()};
+const ask=()=>{if(!on){on=true;requestAnimationFrame(run)}};
+if(calm)porta.style.cssText='--z:1;--o:1';else{addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask()}
 }

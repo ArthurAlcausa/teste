@@ -13,7 +13,7 @@ const DADOS = {
   servicos: [
     ['Casas', 'Projeto completo, do terreno às chaves.', 'casa-2'],
     ['Reformas', 'Novos espaços e nova luz em uma casa que já existe.', 'reforma'],
-    ['Interiores', 'Materiais, cores, móveis e peças sob medida.', 'sala-2'],
+    ['Interiores', 'Materiais, cores, móveis e peças sob medida.', 'cozinha'],
   ],
   etapas: [
     ['Conversa', 'Entender a casa, a rotina e o que não pode faltar.'],
