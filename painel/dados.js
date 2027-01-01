@@ -6,7 +6,7 @@ const DADOS = {
   cidade: '',          // Ex.: 'São Paulo e região'
   registro: '',        // Ex.: 'CAU A00000-0'
   formacao: '',        // Uma ou duas frases sobre formação e trajetória.
-  retrato: '',         // Ex.: 'img/retrato.webp' (foto em pé, com pelo menos 1000 px de largura)
+  retrato: 'img/retrato.webp', // Ex.: 'img/retrato.webp' (foto em pé, com pelo menos 1000 px de largura)
   instagram: 'juchoairyarquitetura',
   instagramJoias: 'julianachoairy',
 

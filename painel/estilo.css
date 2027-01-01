@@ -72,7 +72,7 @@ nav a{height:44px;padding:0 clamp(10px,2.4vw,22px);display:flex;align-items:cent
 
 /* Juliana */
 .ju{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,110px);align-items:start}
-.ju.foto{align-items:end}.ju #retrato{aspect-ratio:.8;overflow:hidden;border-radius:0 min(44vw,520px) 0 0}
+.ju.foto{align-items:end}.ju #retrato{aspect-ratio:.8;overflow:hidden;border-radius:min(24vw,310px) 0 0 0}
 .ju .t>*+*{margin-top:24px}.ju p{font-size:clamp(21px,1.9vw,27px);font-weight:300;line-height:1.45;max-width:26em}
 
 /* joia */
@@ -99,7 +99,7 @@ section[id]{scroll-margin-top:0}nav a{font-size:14px}
 #porta img{object-position:50% 70%}
 .id>*{grid-column:1/-1!important;grid-row:auto!important}.id{gap:26px}.i1 figure{aspect-ratio:1.05;margin-right:calc(var(--g)*-1)}.i1 img{object-position:38% 100%}.i1 div{grid-template-columns:1fr;gap:12px}.i3 figure{margin-right:12vw}.i2 figure{margin-left:12vw;margin-right:calc(var(--g)*-1)}.id+.id{margin-top:84px}
 .sv,.ju{grid-template-columns:1fr}.sv{margin-top:40px}.qd{order:-1;aspect-ratio:1;margin-right:calc(var(--g)*-1)}
-.ju #retrato{width:86%;margin-left:calc(var(--g)*-1)}
+.ju #retrato{width:86%;margin-left:calc(var(--g)*-1);border-radius:0 min(44vw,520px) 0 0}
 #contato{padding-bottom:78vw}#contato>picture{top:auto;height:100vw}#contato>picture img{object-position:58% 100%}#contato>picture::after{background:linear-gradient(var(--blue),rgb(34 56 74/0) 46%)}
 .ch{gap:7px}.ch button{padding:0 14px}footer .nota{margin:0}}
 @media(max-width:760px),(max-aspect-ratio:1/1){.st>#pt{top:auto;width:auto;right:var(--g);bottom:calc(100lvh - 100svh + 6vh)}#ps{margin-top:22px}#ps p{max-width:21em}#joia{top:auto;translate:none;width:auto;right:var(--g);bottom:calc(100lvh - 100svh + 5vh)}.st>#jc{left:50%;height:55%}}

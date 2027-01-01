@@ -15,7 +15,7 @@ const ps=i=>[...$('sv').children].forEach((b,j)=>{b.setAttribute('aria-pressed',
 
 // Juliana e rodapé
 if(T.formacao)$('jt').append(el('p',{textContent:T.formacao}));
-if(T.retrato){$('retrato').hidden=false;$('retrato').append(el('img',{loading:'lazy',src:T.retrato,alt:'Juliana Choairy'}));$('ju').classList.add('foto');$('jt').prepend($('jh'))}
+if(T.retrato){$('retrato').hidden=false;const f=el('img',{loading:'lazy',src:T.retrato,alt:'Juliana Choairy, sorrindo, ao lado de um abajur'});f.onerror=()=>{$('retrato').hidden=true;$('ju').classList.remove('foto')};$('retrato').append(f);$('ju').classList.add('foto');$('jt').prepend($('jh'))}
 const fora=(t,h)=>el('a',{textContent:t,href:h,target:'_blank',rel:'noopener'});
 $('lj').href=`https://www.instagram.com/${T.instagramJoias||'julianachoairy'}/`;
 $('ct').replaceWith(...[T.cidade&&el('span',{textContent:T.cidade}),T.registro&&el('span',{textContent:T.registro}),T.email&&el('a',{textContent:T.email,href:'mailto:'+T.email}),fora('@'+ig,`https://www.instagram.com/${ig}/`)].filter(Boolean));
